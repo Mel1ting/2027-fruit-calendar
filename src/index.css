@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+  }
+
+  body {
+    background-color: #0c0c0f;
+    color: #f5f5f7;
+    font-family: 'Montserrat', 'Avenir Next', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: 'Avenir Next', 'Montserrat', 'Helvetica Neue', 'Noto Sans SC', sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.font-rounded {
+  font-family: 'Arial Rounded MT Bold', 'Fredoka', 'Nunito', 'Avenir Next', sans-serif;
+}
+
+/* Subtle matte editorial paper grain overlay on lower calendar half */
+.poster-paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+/* Slow, gentle, organic vertical fruit float */
+@keyframes fruitBob {
+  0%,
+  100% {
+    transform: translate3d(0, -1.05%, 0) rotate(0.45deg);
+  }
+  50% {
+    transform: translate3d(0, 1.05%, 0) rotate(-0.45deg);
+  }
+}
+
+.animate-fruit-bob {
+  animation: fruitBob 4.6s ease-in-out infinite;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fruit-bob {
+    animation: none;
+  }
+}
